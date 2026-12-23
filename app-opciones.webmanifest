@@ -1,0 +1,16 @@
+{
+  "name": "Boba Love Perú",
+  "short_name": "Boba Love",
+  "description": "Bubble tea, mochis y snacks coreanos en Ventanilla. Pide por WhatsApp.",
+  "lang": "es-PE",
+  "start_url": "opciones-whatsapp.html?op=3",
+  "scope": "opciones-whatsapp.html",
+  "display": "standalone",
+  "background_color": "#f6eefb",
+  "theme_color": "#6d3fa8",
+  "icons": [
+    { "src": "fotos/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "fotos/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "fotos/app-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
