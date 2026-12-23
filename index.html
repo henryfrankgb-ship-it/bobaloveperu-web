@@ -166,7 +166,7 @@ p{text-wrap:pretty}
 .sello-fx .g{width:7px;height:10px;margin:-5px -3.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--pink);animation:gota 7s -6.09s infinite both}
 @keyframes gota{0%,75%{translate:0 0;scale:0;opacity:0}76.5%{translate:calc(var(--dx)*.5) -14px;scale:1;opacity:1}92%{translate:var(--dx) 95px;scale:.6;opacity:0}100%{opacity:0}}
 /* fuera de pantalla la portada se queda quieta (ahorra batería y no traba el scroll) */
-#inicio.quieto *,#inicio.quieto *::before,#inicio.quieto *::after{animation-play-state:paused}
+#inicio.quieto *,#inicio.quieto *::before,#inicio.quieto *::after,html:root #inicio.quieto .vas,.lejos *,.lejos *::before,.lejos *::after{animation-play-state:paused!important}
 /* vasitos: un ciclo de 12 s con todo: se mecen, bailan por turnos y brindan (chocan y salta una chispa) */
 .vas{animation:fiesta1 12s cubic-bezier(.45,0,.55,1) infinite}
 .v2{animation-name:fiesta2;animation-delay:0s}
@@ -3000,7 +3000,6 @@ html[data-navc="C"]{--sec:#d62839;--sec2:#9e1426;--sec3:#ff6b78;--b1:#ff3b4d;--b
 }
 /* laptop: nieve con sombra suave */
 @media (min-width:761px){
- html[data-navn="1"] body .nav-nieve i{box-shadow:0 0 3px rgba(40,20,60,.45)}
 }
 /* VASITOS · gorro de lana caído (elegido por Henry 20/12/2026): va PUESTO EN EL SORBETE (el sorbete entra bajo la piel blanca) y se tambalea sobre ese punto; la punta y el pompón caen hacia ADENTRO para no tapar los corazones lilas */
 .nav-gorro{display:none}
@@ -3014,14 +3013,16 @@ html[data-navn="1"] body .nav-nieve{display:block;position:fixed;inset:0;z-index
 html[data-navn="1"] body .nav-nieve i{box-shadow:0 0 0 1px rgba(109,63,168,.18),0 0 4px rgba(60,25,100,.5)}
 html[data-navn="1"] body .nav-nieve i.cop{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;font:700 calc(var(--s)*1.9)/1 Arial,sans-serif;color:#fff;text-shadow:0 0 1px rgba(90,47,148,.9),0 0 5px rgba(60,25,100,.55)}
 .nav-nieve i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:navCae var(--d) linear var(--t) infinite}
+@keyframes navCae{0%{transform:translate(0,0)}50%{transform:translate(14px,45vh)}100%{transform:translate(-6px,110vh)}}
 html[data-navl="1"] body .nav-luces{display:block;position:absolute;left:0;right:0;top:calc(100% - 4px);height:44px;z-index:7;pointer-events:none}
 .nav-luces svg{display:block;width:100%;height:100%;overflow:visible}
-.nav-luces .bombi{animation:navBrilla 1.6s ease-in-out infinite}
-.nav-luces .bombi:nth-of-type(2n){animation-delay:-.8s}
-.nav-luces .bombi:nth-of-type(3n){animation-delay:-.4s}
-.nav-luces .c1{fill:var(--b1);filter:drop-shadow(0 0 4px var(--b1))}.nav-luces .c2{fill:var(--b2);filter:drop-shadow(0 0 4px var(--b2))}.nav-luces .c3{fill:var(--b3);filter:drop-shadow(0 0 4px var(--b3))}
+.nav-luces .tanda{position:absolute;inset:0;animation:navBrilla 1.6s ease-in-out infinite}
+.nav-luces .bombi ellipse{stroke-width:5px;stroke-opacity:.3;paint-order:stroke}
+.nav-luces .t1{animation-delay:-.8s}
+.nav-luces .t2{animation-delay:-.4s}
+.nav-luces .c1{fill:var(--b1);stroke:var(--b1)}.nav-luces .c2{fill:var(--b2);stroke:var(--b2)}.nav-luces .c3{fill:var(--b3);stroke:var(--b3)}
 /* RENO elegido por Henry (20/12/2026): "Toma su bubble tea". Animatronic: respira, parpadea al azar, mueve las orejas; cada 6 s se lleva el vaso a la boca, cierra los ojos feliz, las perlas suben por el sorbete, infla los cachetes y suelta un corazón */
-html[data-navr="1"] body .nav-reno{display:block;position:absolute;left:var(--rx,0);top:var(--ry,0);width:var(--rw,80px);pointer-events:none;z-index:6;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}
+html[data-navr="1"] body .nav-reno{display:block;position:absolute;left:var(--rx,0);top:var(--ry,0);width:var(--rw,80px);pointer-events:none;z-index:6}
 .nav-reno svg{display:block;width:100%;height:auto;overflow:visible;shape-rendering:geometricPrecision}
 .nav-reno .rn-bufanda{fill:var(--sec)}
 .nav-reno .rn-cuerpo{transform-box:view-box;transform-origin:60px 148px;animation:navRespira 3.4s ease-in-out infinite}
@@ -3037,7 +3038,7 @@ html[data-navr="1"] body .nav-reno{display:block;position:absolute;left:var(--rx
 .nav-reno .rn-perla.p2{animation-delay:.35s}
 .nav-reno .rn-oi{transform-box:view-box;transform-origin:38px 48px;animation:navOreja 6s ease-in-out infinite}
 .nav-reno .rn-od{transform-box:view-box;transform-origin:82px 48px;animation:navOrejaD 6s ease-in-out infinite}
-.nav-reno .rn-nariz{animation:navNariz 2.2s ease-in-out infinite}
+.nav-reno .rn-nariz{stroke:#ff5a6a;stroke-width:5px;paint-order:stroke;animation:navNariz 2.2s ease-in-out infinite}
 .nav-reno .rn-cora{opacity:0;transform-box:view-box;transform-origin:61px 26px;animation:navCora 6s ease-out infinite}
 /* BOTONES navideños (Henry 20/12/2026): Contáctanos rojo con ícono blanco (laptop y celular); laptop: Inicio/Carta/Videos/Visítanos blancos con letra lila y el activo rojo */
 html:root[data-navc] body .redes-fab:not(.nv-x) .rf-btn.rf-btn{background:linear-gradient(145deg,var(--tqA),var(--tqB))!important;color:var(--tqT,#fff)!important;border-color:var(--tqT,#fff)!important}
@@ -3087,7 +3088,6 @@ html:root[data-navc] body .mb-menu a{color:#fff!important}
 html:root[data-navc] body .mb-menu a::before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 0 -17px;border-radius:50%;background:var(--tqA);box-shadow:0 0 6px var(--tqL);vertical-align:.12em}
 html:root[data-navc] body .mb-menu a:hover,html:root[data-navc] body .mb-menu a:active{background:var(--tq)!important;color:var(--tqT,#fff)!important}
 html:root[data-navc] body .mb-menu a:hover::before,html:root[data-navc] body .mb-menu a:active::before{background:#fff;box-shadow:none}
-@keyframes navCae{0%{transform:translate(0,0)}50%{transform:translate(14px,45vh)}100%{transform:translate(-6px,110vh)}}
 @keyframes navPompon{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
 @keyframes navRespira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.985)}}
 @keyframes navSorbo{0%,28%{transform:rotate(-3deg)}38%,64%{transform:rotate(4deg) translate(0,3px)}50%{transform:rotate(5deg) translate(0,3.6px)}74%{transform:rotate(-6deg) translate(0,-1px)}84%,100%{transform:rotate(-3deg)}}
@@ -3100,9 +3100,9 @@ html:root[data-navc] body .mb-menu a:hover::before,html:root[data-navc] body .mb
 @keyframes navOreja{0%,66%,100%{transform:rotate(0)}70%{transform:rotate(-18deg)}74%{transform:rotate(5deg)}78%{transform:rotate(-8deg)}82%{transform:rotate(0)}}
 @keyframes navOrejaD{0%,67%,100%{transform:rotate(0)}71%{transform:rotate(16deg)}75%{transform:rotate(-4deg)}79%{transform:rotate(0)}}
 @keyframes navCora{0%,68%{opacity:0;transform:translate(0,0) scale(.4)}74%{opacity:1;transform:translate(-2px,-8px) scale(1)}100%{opacity:0;transform:translate(4px,-30px) scale(.8)}}
-@keyframes navNariz{0%,100%{filter:drop-shadow(0 0 2px #ff2b3d)}50%{filter:drop-shadow(0 0 9px #ff5a6a)}}
+@keyframes navNariz{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.55}}
 @keyframes navBrilla{0%,100%{opacity:1}50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.nav-nieve i,.nav-reno,.nav-reno *,.nav-luces .bombi{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.nav-nieve i,.nav-reno,.nav-reno *,.nav-luces .tanda{animation:none!important}}
 /* paletas: 60 % fondo · 30 % blanco nieve · 10 % rojo (gorros, Contáctanos y lo que se toca) */
 html[data-navp="1"]{--g:#5a2f94;--g2:#8a5bc4;--b1:#ff3b4d;--b2:#e9d8ff;--b3:#ffffff}
 html[data-navp][data-navc]:root body .m-logo-g img{box-shadow:0 0 0 calc(var(--lw,300px)*.0275) #fff,0 0 0 calc(var(--lw,300px)*.0275 + 3px) var(--aro,#d62839)}
@@ -3119,7 +3119,7 @@ html[data-navp="3"]{--tq:#e2b85a;--tqA:#f0cd7c;--tqB:#cfa245;--tqD:#a87d2a;--tqL
  html:root[data-navp="3"][data-navc] body nav[aria-label="Secciones"] a:not(.on){color:#5a3f10!important}
 }
 /* GORRO NATURAL (Henry 20/12/2026): puesto SOBRE la tapa como se pone un gorro (la piel abraza la tapa, el sorbete sale por arriba atravesándolo), mismo dibujo que los vasitos: relleno plano, contorno negro y borde blanco de sticker; deja ver pestañas y moño */
-html[data-navv="2"] body .vas .nav-gorro.g-tapa{display:block;position:absolute;z-index:3;pointer-events:none;left:0;top:0;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 4px rgba(0,0,0,.22))}
+html[data-navv="2"] body .vas .nav-gorro.g-tapa{display:block;position:absolute;z-index:3;pointer-events:none;left:0;top:0;width:100%;height:auto;overflow:visible}
 html[data-navv="2"] body .vas.v1 .nav-gorro.g-tapa{rotate:5deg;transform-origin:50% 19%}
 html[data-navv="2"] body .vas.v2 .nav-gorro.g-tapa{rotate:-5deg;transform-origin:50% 19%}
 .nav-gorro.g-tapa .g-punta{transform-box:view-box;transform-origin:266px 60px}
@@ -3240,9 +3240,9 @@ var mideBarra=(()=>{const tb=document.querySelector(".topbar"),r=document.docume
         <h2 class="rv">Videos<small class="vh"> de los productos nuevos de Boba Love</small></h2>
         <p class="vsub rv">Lo nuevo que llegó a la tienda. Toca un video para verlo completo.</p>
         <!-- Para cambiar un video: copia el .mp4 a la carpeta videos y cambia src y figcaption de su <figure class="vcard"> -->
-        <div class="video-grid"><figure class="vcard"><video src="videos/helado-greek-yogurt.mp4" poster="videos/helado-greek-yogurt.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-greek-yogurt.mp4" aria-label="Ver video completo: Greek Yogurt bien heladito"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Greek Yogurt bien heladito</figcaption></figure><figure class="vcard"><video src="videos/helado-sweet-corn.mp4" poster="videos/helado-sweet-corn.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-sweet-corn.mp4" aria-label="Ver video completo: Sweet Corn"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Sweet Corn</figcaption></figure><figure class="vcard"><video src="videos/helado-mango-3d.mp4" poster="videos/helado-mango-3d.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-mango-3d.mp4" aria-label="Ver video completo: Mango 3D, ¡qué tal pinta!"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Mango 3D, ¡qué tal pinta!</figcaption></figure><figure class="vcard"><video src="videos/helado-fresa-3d.mp4" poster="videos/helado-fresa-3d.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-fresa-3d.mp4" aria-label="Ver video completo: Fresa 3D pa' antojarse"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Fresa 3D pa' antojarse</figcaption></figure><figure class="vcard"><video src="videos/tienda-recorrido.mp4" poster="videos/tienda-recorrido.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/tienda-recorrido.mp4" aria-label="Ver video completo: Date una vuelta por la tienda"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Date una vuelta por la tienda</figcaption></figure><figure class="vcard"><video src="videos/snacks-coreanos.mp4" poster="videos/snacks-coreanos.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/snacks-coreanos.mp4" aria-label="Ver video completo: Snacks coreanos para antojarse"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Snacks coreanos para antojarse</figcaption></figure><figure class="vcard"><video src="videos/gomitas-pelables.mp4" poster="videos/gomitas-pelables.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/gomitas-pelables.mp4" aria-label="Ver video completo: Gomitas pelables virales"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Gomitas pelables virales</figcaption></figure><figure class="vcard"><video src="videos/mochis-boba-love.mp4" poster="videos/mochis-boba-love.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/mochis-boba-love.mp4" aria-label="Ver video completo: Mochis en su cajita Boba Love"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Mochis en su cajita Boba Love</figcaption></figure><figure class="vcard"><video src="videos/mochis-halloween.mp4" poster="videos/mochis-halloween.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/mochis-halloween.mp4" aria-label="Ver video completo: Mochis de Halloween"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Mochis de Halloween</figcaption></figure><figure class="vcard"><video src="videos/dulces-mexicanos.mp4" poster="videos/dulces-mexicanos.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/dulces-mexicanos.mp4" aria-label="Ver video completo: Dulces mexicanos enchilados"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Dulces mexicanos enchilados</figcaption></figure>
-<figure class="vcard"><video src="videos/sweet-corn-cerca.mp4" poster="videos/sweet-corn-cerca.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/sweet-corn-cerca.mp4" aria-label="Ver video completo: Sweet Corn de cerca"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Sweet Corn de cerca</figcaption></figure>
-<figure class="vcard"><video src="videos/helados-coreanos.mp4" poster="videos/helados-coreanos.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helados-coreanos.mp4" aria-label="Ver video completo: Helados coreanos para antojarse"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Helados coreanos para antojarse</figcaption></figure></div>
+        <div class="video-grid"><figure class="vcard"><video src="videos/helado-greek-yogurt.mp4" data-poster="videos/helado-greek-yogurt.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-greek-yogurt.mp4" aria-label="Ver video completo: Greek Yogurt bien heladito"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Greek Yogurt bien heladito</figcaption></figure><figure class="vcard"><video src="videos/helado-sweet-corn.mp4" data-poster="videos/helado-sweet-corn.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-sweet-corn.mp4" aria-label="Ver video completo: Sweet Corn"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Sweet Corn</figcaption></figure><figure class="vcard"><video src="videos/helado-mango-3d.mp4" data-poster="videos/helado-mango-3d.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-mango-3d.mp4" aria-label="Ver video completo: Mango 3D, ¡qué tal pinta!"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Mango 3D, ¡qué tal pinta!</figcaption></figure><figure class="vcard"><video src="videos/helado-fresa-3d.mp4" data-poster="videos/helado-fresa-3d.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helado-fresa-3d.mp4" aria-label="Ver video completo: Fresa 3D pa' antojarse"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Fresa 3D pa' antojarse</figcaption></figure><figure class="vcard"><video src="videos/tienda-recorrido.mp4" data-poster="videos/tienda-recorrido.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/tienda-recorrido.mp4" aria-label="Ver video completo: Date una vuelta por la tienda"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Date una vuelta por la tienda</figcaption></figure><figure class="vcard"><video src="videos/snacks-coreanos.mp4" data-poster="videos/snacks-coreanos.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/snacks-coreanos.mp4" aria-label="Ver video completo: Snacks coreanos para antojarse"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Snacks coreanos para antojarse</figcaption></figure><figure class="vcard"><video src="videos/gomitas-pelables.mp4" data-poster="videos/gomitas-pelables.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/gomitas-pelables.mp4" aria-label="Ver video completo: Gomitas pelables virales"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Gomitas pelables virales</figcaption></figure><figure class="vcard"><video src="videos/mochis-boba-love.mp4" data-poster="videos/mochis-boba-love.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/mochis-boba-love.mp4" aria-label="Ver video completo: Mochis en su cajita Boba Love"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Mochis en su cajita Boba Love</figcaption></figure><figure class="vcard"><video src="videos/mochis-halloween.mp4" data-poster="videos/mochis-halloween.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/mochis-halloween.mp4" aria-label="Ver video completo: Mochis de Halloween"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Mochis de Halloween</figcaption></figure><figure class="vcard"><video src="videos/dulces-mexicanos.mp4" data-poster="videos/dulces-mexicanos.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/dulces-mexicanos.mp4" aria-label="Ver video completo: Dulces mexicanos enchilados"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Dulces mexicanos enchilados</figcaption></figure>
+<figure class="vcard"><video src="videos/sweet-corn-cerca.mp4" data-poster="videos/sweet-corn-cerca.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/sweet-corn-cerca.mp4" aria-label="Ver video completo: Sweet Corn de cerca"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Sweet Corn de cerca</figcaption></figure>
+<figure class="vcard"><video src="videos/helados-coreanos.mp4" data-poster="videos/helados-coreanos.webp" muted loop playsinline preload="none" aria-hidden="true"></video><button class="vplay" type="button" data-video="videos/helados-coreanos.mp4" aria-label="Ver video completo: Helados coreanos para antojarse"><span aria-hidden="true">▶</span></button><span class="badge">NUEVO</span><figcaption>Helados coreanos para antojarse</figcaption></figure></div>
       </div>
     </div>
   </section>
@@ -3401,7 +3401,7 @@ var mideBarra=(()=>{const tb=document.querySelector(".topbar"),r=document.docume
   </div>
 </dialog>
 
-<script src="productos-info.js?v=mxwao5vh"></script>
+<script src="productos-info.js?v=mxzr6v11"></script>
 <script>/* datos legales del pie (vienen de NEGOCIO en productos.js); si faltan, no se muestran; el Libro solo aparece si NEGOCIO.libro tiene enlace */
 (()=>{const N=typeof NEGOCIO==="object"?NEGOCIO:{};
  document.querySelectorAll("[data-si]").forEach(el=>{if(!N[el.dataset.si])el.remove()});
@@ -3645,6 +3645,8 @@ $("copyBtn").addEventListener("click",function(){
   addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
   addEventListener("resize",frame);frame();
   if("IntersectionObserver" in window) new IntersectionObserver(es=>$("inicio").classList.toggle("quieto",!es[0].isIntersecting)).observe($("inicio"));
+  /* fluidez (23/12/2026): lo que no se ve no se anima */
+  if("IntersectionObserver" in window){const pz=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("lejos",!e.isIntersecting)),{rootMargin:"150px 0px"});document.querySelectorAll("main>section:not(#inicio),footer").forEach(x=>pz.observe(x))}
   const pile=$("pile");
   if(reduce||!("IntersectionObserver" in window)) pile.classList.add("static");
   else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pile.classList.add("go-in");o.disconnect()}},{threshold:.2}).observe($("visitanos"));
@@ -3732,7 +3734,9 @@ let visible=!("IntersectionObserver" in window);
 if(!visible)new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.5}).observe(g);
 if(!reduce)setInterval(()=>{if(visible&&!arr&&!document.hidden&&performance.now()>hold&&!document.querySelector("dialog[open]"))ir(cur+1)},4500);
 const inicia=()=>{g.scrollTo({left:centro(figs[cur]),behavior:"auto"});pinta()};
-inicia();addEventListener("load",inicia);addEventListener("resize",inicia);setTimeout(()=>figs.forEach(f=>{const im=f.querySelector("img");if(im){im.loading="eager";im.decoding="async"}}),2500);
+inicia();addEventListener("load",inicia);addEventListener("resize",inicia);/* las fotos se bajan cuando falta poco para llegar a Visítanos (antes: siempre a los 2,5 s) */
+const precarga=()=>figs.forEach(f=>{const im=f.querySelector("img");if(im){im.loading="eager";im.decoding="async"}});
+if("IntersectionObserver" in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){precarga();o.disconnect()}},{rootMargin:"1500px 0px"}).observe(g);else setTimeout(precarga,2500);
 })();
 /* carta a pantalla completa. Laptop: lupa (un recuadro sigue al mouse y el panel de al lado muestra esa zona en grande; rueda = más o menos zoom; clic = cambia entre 2.5x y 4x).
    Celular o pantalla angosta: tocar acerca 2.5x donde tocas y la página sigue al dedo; tocar de nuevo = normal */
@@ -3799,7 +3803,7 @@ pv.onclick=()=>go(-1);nx.onclick=()=>go(1);row.addEventListener("scroll",upd,{pa
 const m=()=>{let k=-1;const fondo=scrollY>=document.documentElement.scrollHeight-innerHeight-2;t.forEach((s,i)=>{if(l[i].offsetParent&&s&&s.getBoundingClientRect().top<=innerHeight*.4)k=i});if(fondo&&typeof elegido==="string"){const c=l.findIndex(a=>a.offsetParent&&a.hash===elegido);if(c>=0)k=c}l.forEach((a,i)=>{a.classList.toggle("on",i===k);if(i===k)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})};
 addEventListener("scroll",m,{passive:true});m()})();
 </script>
-<script src="videos-3d.js?v=8"></script>
+<script src="videos-3d.js?v=9"></script>
 <script>/* Carta completa: al ir desde la barra lateral u otro enlace, el bloque (título + páginas) queda centrado en lo visible bajo la barra */
 document.addEventListener("click",function(e){var a=e.target.closest('a[href="#carta"]');if(!a)return;var c=document.getElementById("carta");if(!c)return;e.preventDefault();
  var r=document.documentElement,tb=parseFloat(getComputedStyle(r).getPropertyValue("--tb"))||0,b=c.getBoundingClientRect(),vis=innerHeight-tb,y=scrollY+b.top-tb-Math.max(8,(vis-b.height)/2);
@@ -4358,9 +4362,10 @@ var LW=0;function ponLuces(){var tb=document.querySelector(".topbar");if(!tb)ret
  var old=tb.querySelector(".nav-luces");if(old)old.remove();if(getComputedStyle(tb).position==="static")tb.style.position="relative";
  tb.insertAdjacentHTML("beforeend",'<div class="nav-luces" aria-hidden="true"></div>');
  var seg=Math.max(1,Math.round(W/215)),sw=W/seg,d="M-4 6";for(var z=0;z<seg;z++){var x0=z*sw;d+=" Q "+(x0+sw/2).toFixed(1)+" 30 "+(x0+sw).toFixed(1)+" 6"}
- tb.querySelector(".nav-luces").innerHTML='<svg viewBox="0 0 '+W+' 44" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="#1b1320" stroke-width="2"/></svg>';
- var svg=tb.querySelector(".nav-luces svg"),p=svg.querySelector("path"),L=p.getTotalLength(),nb=Math.round(W/27);
- for(var k=1;k<nb;k++){var pt=p.getPointAtLength(L*k/nb),c="c"+(k%3+1);svg.insertAdjacentHTML("beforeend",'<g class="bombi"><rect x="'+(pt.x-2.5)+'" y="'+(pt.y-1)+'" width="5" height="5" rx="1" fill="#2a1838"/><ellipse class="'+c+'" cx="'+pt.x+'" cy="'+(pt.y+9)+'" rx="4.2" ry="6.5"/></g>')}}
+ tb.querySelector(".nav-luces").innerHTML='<svg viewBox="0 0 '+W+' 44" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="#1b1320" stroke-width="2"/></svg>'+[0,1,2].map(function(g){return '<svg class="tanda t'+g+'" viewBox="0 0 '+W+' 44" preserveAspectRatio="none"></svg>'}).join("");
+ /* 3 tandas de foquitos: solo parpadean 3 capas (opacidad), no 50 dibujos sueltos (23/12/2026, fluidez) */
+ var td=tb.querySelectorAll(".nav-luces .tanda"),p=tb.querySelector(".nav-luces path"),L=p.getTotalLength(),nb=Math.round(W/27);
+ for(var k=1;k<nb;k++){var pt=p.getPointAtLength(L*k/nb),c="c"+(k%3+1);td[k%3===0?2:k%2===0?1:0].insertAdjacentHTML("beforeend",'<g class="bombi"><rect x="'+(pt.x-2.5)+'" y="'+(pt.y-1)+'" width="5" height="5" rx="1" fill="#2a1838"/><ellipse class="'+c+'" cx="'+pt.x+'" cy="'+(pt.y+9)+'" rx="4.2" ry="6.5"/></g>')}}
 /* ubica el reno según lo que tiene alrededor (logo y vasitos en el celular, vasitos en la laptop) */
 var SH=0;function ubica(){if(!CONT)return;var rn=CONT.querySelector(".nav-reno");if(!rn)return;
  var cwp=CONT.querySelector(".cup-wrap");if(cwp&&!CEL&&scrollY>2&&cwp.style.scale)return;   /* laptop: solo se mide con la página arriba (rolando las medidas salen mal y los vasitos desaparecían) */
@@ -4388,7 +4393,7 @@ var SH=0;function ubica(){if(!CONT)return;var rn=CONT.querySelector(".nav-reno")
  var gap=vl-hr;w=Math.round(Math.max(90,Math.min(150,gap-24)));
  s.setProperty("--rw",w+"px");s.setProperty("--rx",Math.round(hr+(gap-w)/2-P.left)+"px");s.setProperty("--ry",Math.round(C2.bottom-P.top-w*1.25)+"px")}
 /* gorros: cuando los vasitos brindan (fiesta 60–78 %) el gorro se ladea hacia afuera para que no choquen; va sincronizado con la animación del vasito */
-var GA=[];function sincGorros(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.querySelectorAll(".vas").forEach(function(v,i){var f=v.getAnimations().filter(function(a){return /^fiesta/.test(a.animationName)})[0];if(!f)return;var d=f.effect.getTiming().duration,sg=v.classList.contains("v1")?-1:1;
+var GA=[];function sincGorros(){if(document.hidden)return;if(CONT&&CONT.closest(".quieto")){GA.forEach(function(A){A&&A.pause()});return}if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.querySelectorAll(".vas").forEach(function(v,i){var f=v.getAnimations().filter(function(a){return /^fiesta/.test(a.animationName)})[0];if(!f)return;var d=f.effect.getTiming().duration,sg=v.classList.contains("v1")?-1:1;
  v.querySelectorAll(".nav-gorro").forEach(function(g,j){var k=i*4+j*2;if(!GA[k]){var b=parseFloat(getComputedStyle(g).rotate)||0,R=function(x){return(b+sg*x)+"deg"},K=function(o,r,sx,sy){return{offset:o,rotate:R(r),transform:"scale("+sx+","+sy+")"}};
    /* gorro: sigue al vasito con retraso (se estira al saltar, se aplasta al caer, se ladea hacia afuera al brindar y rebota al volver) */
    GA[k]=g.animate([K(0,0,1,1),K(.1,-5,.98,1.04),K(.14,4,1.02,.98),K(.18,-2,1,1),K(.22,-4,.99,1.03),K(.27,3,1.02,.97),K(.31,0,1,1),K(.36,0,1.05,.94),K(.4,0,.97,1.05),K(.44,0,1.05,.94),K(.48,0,.97,1.05),K(.52,0,1.04,.95),K(.56,0,.99,1.02),K(.59,0,1,1),K(.65,15,1,1),K(.69,9,1,1),K(.73,12,1,1),K(.8,-6,1.02,.98),K(.84,3,1,1),K(.88,-1.5,1,1),K(.92,0,1,1),K(1,0,1,1)],{duration:d,iterations:Infinity,easing:"ease-in-out"});
@@ -4402,7 +4407,7 @@ function aplica(){R.dataset.navc=st.c;setTimeout(fuegos,0);R.dataset.navv=st.v;R
  ponVasitos();if(!ponHero()){setTimeout(aplica,250);return}ubica()}
 /* PALETA ELEGIDA (Henry 20/12/2026): celular = 1 Noche lila nevada; laptop y tablet = 3 Noche dorada. Panel y opción 2 borrados */
 R.dataset.navp=CEL?"1":"3";
-aplica();addEventListener("resize",ubica);addEventListener("load",ubica);setInterval(ubica,1500);setInterval(sincGorros,700);sincGorros();
+aplica();addEventListener("resize",ubica);addEventListener("load",ubica);(function(n){var t=setInterval(function(){ubica();if(++n>9)clearInterval(t)},1500)})(0);setInterval(sincGorros,700);sincGorros();
 })();</script>
 <!-- OPCIONES-NAVIDAD fin -->
 </body>

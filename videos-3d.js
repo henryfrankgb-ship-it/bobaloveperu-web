@@ -2,9 +2,9 @@
    para cambiar un video se sigue editando esa lista. Si este archivo no carga, se ve la cuadrícula de siempre. */
 (()=>{
 const box=document.getElementById("videos"),grid=box&&box.querySelector(".video-grid");if(!grid)return;
-const V=[...grid.querySelectorAll(".vcard")].map(f=>({src:f.querySelector("[data-video]").dataset.video,poster:f.querySelector("video").getAttribute("poster"),t:(f.querySelector("figcaption")||{}).textContent||""}));
+const V=[...grid.querySelectorAll(".vcard")].map(f=>({src:f.querySelector("[data-video]").dataset.video,poster:f.querySelector("video").dataset.poster||f.querySelector("video").getAttribute("poster"),t:(f.querySelector("figcaption")||{}).textContent||""}));
 const c=document.createElement("div");c.className="v3d";
-c.innerHTML='<div class="stage">'+V.map((v,i)=>`<button type="button" class="it" data-i="${i}" aria-label="Ver video: ${v.t}"><video data-s="${v.src}" poster="${v.poster}" muted playsinline loop preload="none" aria-hidden="true"></video><span class="tt">${v.t}</span></button>`).join("")+
+c.innerHTML='<div class="stage">'+V.map((v,i)=>`<button type="button" class="it" data-i="${i}" aria-label="Ver video: ${v.t}"><video data-s="${v.src}" data-poster="${v.poster}" muted playsinline loop preload="none" aria-hidden="true"></video><span class="tt">${v.t}</span></button>`).join("")+
  '</div><div class="nav"><button type="button" data-d="-1" aria-label="Video anterior">‹</button><button type="button" data-d="1" aria-label="Video siguiente">›</button></div>';
 grid.after(c);box.classList.add("con-3d");
 const its=[...c.querySelectorAll(".it")],reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -38,6 +38,8 @@ st.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[
 c.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(1);auto()}if(e.key==="ArrowLeft"){go(-1);auto()}});
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;lay();auto()},{threshold:.3}).observe(c);
 addEventListener("resize",lay);lay();
+/* las portadas se bajan cuando falta poco para llegar a Videos (23/12/2026, carga más rápida) */
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){its.forEach(el=>{const v=el.querySelector("video");if(v)v.poster=v.dataset.poster});o.disconnect()}},{rootMargin:"1500px 0px"}).observe(c);
 /* botón Videos: deja título, carrusel y flechas centrados en lo que se ve DEBAJO de la barra fija (--tb) */
 document.querySelectorAll('a[href="#pedido"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();
  const tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tb"))||0;
