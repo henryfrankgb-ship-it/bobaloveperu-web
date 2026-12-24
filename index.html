@@ -3401,7 +3401,7 @@ var mideBarra=(()=>{const tb=document.querySelector(".topbar"),r=document.docume
   </div>
 </dialog>
 
-<script src="productos-info.js?v=mxzr6v11"></script>
+<script src="productos-info.js?v=my0wrv77"></script>
 <script>/* datos legales del pie (vienen de NEGOCIO en productos.js); si faltan, no se muestran; el Libro solo aparece si NEGOCIO.libro tiene enlace */
 (()=>{const N=typeof NEGOCIO==="object"?NEGOCIO:{};
  document.querySelectorAll("[data-si]").forEach(el=>{if(!N[el.dataset.si])el.remove()});
@@ -3467,7 +3467,7 @@ function tarjeta(p,i,n){
  const img=p.foto?'<img loading="lazy" width="800" height="800" src="'+esc(p.foto.replace(/\/([^\/]+)$/,"/mini/$1"))+'" alt="" onload="blq(this)">':DIBUJOS[p.dibujo]||DIBUJOS.coreano;
  const pic=p.foto?'<button class="pic" type="button" data-'+(p.variantes?'var':'zoom')+'="'+i+'" aria-label="Ver foto grande de '+esc(p.nombre)+'">'+img+'</button>':'<div class="pic dib">'+img+'</div>';
  const opts=p.opciones?'<div class="opts">'+p.opciones.map((g,j)=>'<select class="opt-sel" data-g="'+j+'" aria-label="'+esc(g.t)+'">'+g.o.map((o,k)=>'<option value="'+k+'">'+esc(o[2]||o[0])+'</option>').join("")+'</select>').join("")+'</div>':"";
- return '<article class="item rv'+(p.agotado?' out':'')+(p.alcohol?' c18':'')+'" data-tipo="'+esc(p.tipo||(p.cat==="Sopas Ramen"?"Sopa":p.cat==="Tallarines Ramen"?"Tallarín":p.cat))+'" style="--i:'+Math.min(n,8)+';position:relative" data-i="'+i+'"'+'>'+pic+'<div class="body">'+tags(p)+'<h3>'+esc(p.nombre)+'</h3><div class="dz'+(p.opciones?' con-op':'')+(p.opciones&&p.opciones.length>1?' con-op2':'')+'"><p title="'+esc(p.desc||"")+'">'+esc(p.desc||"")+'</p>'+opts+'</div>'+
+ return '<article class="item rv'+(p.agotado?' out':'')+(p.alcohol?' c18':'')+'" data-tipo="'+esc(p.tipo||(p.cat==="Sopas Ramen"?"Sopa":p.cat==="Tallarines Ramen"?"Tallarín":p.cat))+'" style="--i:'+n%4+';position:relative" data-i="'+i+'"'+'>'+pic+'<div class="body">'+tags(p)+'<h3>'+esc(p.nombre)+'</h3><div class="dz'+(p.opciones?' con-op':'')+(p.opciones&&p.opciones.length>1?' con-op2':'')+'"><p title="'+esc(p.desc||"")+'">'+esc(p.desc||"")+'</p>'+opts+'</div>'+
   (p.alcohol?'<span class="age">Solo mayores de 18 años</span>':'')+pieWA(p,i)+'</div></article>'}
 /* precio y botón para pedir por WhatsApp (pedidos-wa.js abre la ficha con data-pedir) */
 const desdeP=p=>{const g=(p.opciones||[]).find(g=>!g.suma);return g?Math.min(...g.o.map(o=>o[1])):p.precio};
@@ -3507,7 +3507,7 @@ function buscarProductos(consulta,base){
  return r.sort((a,b)=>b[2]-a[2]||a[1]-b[1]).map(a=>[a[0],a[1]])}
 function pintar(){
  const base=PRODUCTOS.map((p,i)=>[p,i]).filter(([p])=>!p.oculto&&!(MODO&&!p.foto)&&(busca||catSel==="Todos"||enCat(p,catSel)));
- const lista=busca?(orden==='orig'?buscarProductos(buscaRaw,base):buscarProductos(buscaRaw,base).sort((x,y)=>ORDENES[orden][1](x[0],y[0]))):base.sort((x,y)=>ORDENES[orden][1](x[0],y[0]));const k=busca?lista.length:mostrar;
+ const lista=busca?(orden==='orig'?buscarProductos(buscaRaw,base):buscarProductos(buscaRaw,base).sort((x,y)=>ORDENES[orden][1](x[0],y[0]))):base.sort((x,y)=>ORDENES[orden][1](x[0],y[0]));const k=lista.length;/* siempre todos los productos, sin "Ver más" (Henry, 24/12/2026: en el celular el botón estaba oculto y faltaban productos) */
  document.querySelectorAll("#cats [data-cat]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===catSel));
  const cab='<div class="cat-head"><div><h3>'+esc(busca?"Resultados":catSel==="Todos"?"La Carta":catSel)+'</h3><p>'+esc(busca?"Para “"+buscaRaw.trim()+"”, de más a menos parecido.":(CATEGORIAS[catSel]||""))+'</p><p>'+lista.length+(lista.length===1?" producto":" productos")+'</p></div>'+
   '<label class="sort">Ordenar por <select id="orden">'+Object.entries(ORDENES).map(([k,v])=>'<option value="'+k+'"'+(k===orden?" selected":"")+'>'+v[0]+'</option>').join("")+'</select></label></div>';
